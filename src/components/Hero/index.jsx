@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiGithub, FiLinkedin, FiMail, FiArrowRight, FiArrowDown } from 'react-icons/fi';
 import { personalInfo } from '../../data/portfolioData';
 import { fadeIn, staggerContainer } from '../../animations/variants';
-import heroImg from '../../assets/hero.jpg';
+import heroImg from '../../assets/hero.jpeg';
 import DotGrid from '../ui/DotGrid';
 
 
