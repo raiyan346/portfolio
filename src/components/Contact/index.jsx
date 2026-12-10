@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiSend, FiGithub, FiLinkedin, FiTwitter, FiInstagram, FiMail, FiMapPin, FiCalendar } from 'react-icons/fi';
+import { FiSend, FiGithub, FiLinkedin, FiTwitter, FiInstagram, FiMail, FiMapPin } from 'react-icons/fi';
 import { personalInfo } from '../../data/portfolioData';
 import SectionHeading from '../ui/SectionHeading';
 import ScrollReveal from '../ui/ScrollReveal';
@@ -61,7 +61,7 @@ export default function Contact() {
                 >
                   <span style={{
                     width: '6px', height: '6px', borderRadius: '50%',
-                    background: '#4ade80', boxShadow: '0 0 8px #4ade80',
+                    background: 'var(--positive)', boxShadow: '0 0 8px var(--positive-glow)',
                   }} />
                   Open to opportunities
                 </span>
@@ -161,10 +161,7 @@ export default function Contact() {
 
           {/* ---- RIGHT: Glass form ---- */}
           <ScrollReveal delay={0.15}>
-            <div
-              className="glass-card"
-              style={{ padding: '2.5rem' }}
-            >
+            <div className="glass-card contact-form-card">
               <h3
                 style={{
                   fontFamily: "'Outfit', sans-serif",
@@ -178,13 +175,14 @@ export default function Contact() {
               </h3>
 
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="contact-form-row">
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
+                    <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
                       Name
                     </label>
                     <input
                       type="text"
+                      id="contact-name"
                       name="name"
                       value={form.name}
                       onChange={handleChange}
@@ -194,11 +192,12 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
+                    <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
                       Email
                     </label>
                     <input
                       type="email"
+                      id="contact-email"
                       name="email"
                       value={form.email}
                       onChange={handleChange}
@@ -210,11 +209,12 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
+                  <label htmlFor="contact-subject" style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
                     Subject
                   </label>
                   <input
                     type="text"
+                    id="contact-subject"
                     name="subject"
                     value={form.subject}
                     onChange={handleChange}
@@ -224,10 +224,11 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
+                  <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '0.4rem', fontWeight: 500 }}>
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     value={form.message}
                     onChange={handleChange}
@@ -257,8 +258,20 @@ export default function Contact() {
       </div>
 
       <style>{`
+        .contact-grid { margin-top: clamp(1.5rem, 4vw, 2.25rem); }
+        .contact-form-card { padding: clamp(1.25rem, 5vw, 2.5rem); }
+        .contact-form-row {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+        }
+
         @media (max-width: 768px) {
           .contact-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+        }
+
+        @media (max-width: 480px) {
+          .contact-form-row { grid-template-columns: minmax(0, 1fr); }
         }
       `}</style>
     </section>

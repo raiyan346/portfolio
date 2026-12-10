@@ -18,7 +18,7 @@ export const personalInfo = {
   twitter: 'https://x.com/AlRaiyan03',
   instagram: 'https://www.instagram.com/raiyan_003_/',
   location: 'Chennai, Tamil Nadu, India',
-  bio: "I am a recent Computer Science Engineering graduate seeking an entry-level Frontend Developer role. I specialize in building responsive React applications with smooth GSAP animations and clean UI/UX designs.",
+  bio: 'I am a Computer Science Engineer passionate about innovation, problem-solving, and impactful digital solutions.',
   bioLong: `I am a Computer Science Engineering graduate from B.S. Abdur Rahman Crescent Institute looking for an opportunity to launch my career as a Frontend Developer.
 
 I love translating wireframes and Figma designs into clean, responsive, and interactive React applications. I am committed to writing modular, efficient code and creating user interfaces that look premium and function flawlessly.`,
@@ -72,15 +72,16 @@ export const projects = [
     title: 'Retail Billing & Inventory Management',
     thumbnail: retailThumbnail,
     thumbnailAlt: 'Retail billing dashboard and mobile barcode scanner',
-    description: 'A footwear retail app for barcode billing, stock tracking, and sales reporting, with separate access for owners and staff.',
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'PWA'],
+    description: 'A footwear retail application featuring barcode billing, inventory tracking, sales reports, and offline bill syncing. Includes Tamil/English support, mobile installation, and secure Owner/Staff access.',
+    tech: ['React', 'JavaScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'IndexedDB', 'PWA'],
     github: 'https://github.com/raiyan346/Al-Raiyan_Vkc-showroom',
-    live: 'https://vkc-showroom-demo.onrender.com',
-    category: 'Retail',
-    color: '#3B82F6',
+    live: 'https://vkc-showroom-demo.onrender.com/',
+    category: 'Full-Stack',
+    featured: false,
+    color: '#06B6D4',
   },
   {
-    id: 5,
+    id: 2,
     title: 'Figma App Prototype',
     thumbnail: figmaPrototypeThumbnail,
     description: 'An interactive food delivery app designed in Figma to streamline native food orders with smooth UX.',
@@ -91,7 +92,7 @@ export const projects = [
     color: '#7C3AED',
   },
   {
-    id: 2,
+    id: 3,
     title: 'College Website-React',
     thumbnail: collegeWebsiteThumbnail,
     description: 'Developed a responsive college website with React, featuring contact forms, image galleries, and smooth animations for an engaging user experience.',
@@ -103,7 +104,7 @@ export const projects = [
     color: '#06B6D4',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Github Finder',
     thumbnail: githubFinderThumbnail,
     description: 'Built frontend projects using JavaScript to strengthen problem-solving skills and understand core web development concepts. Focused on creating responsive interfaces and improving user experience.',
@@ -115,7 +116,7 @@ export const projects = [
     color: '#7C3AED',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Book List',
     thumbnail: bookListThumbnail,
     description: 'Created a Book List project using JavaScript to practice frontend development and dynamic user interactions.',

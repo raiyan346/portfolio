@@ -61,7 +61,7 @@ function AppInner() {
       </div>
 
       <ScrollProgress />
-      <Navbar />
+      <Navbar isBlog={isBlog} />
 
       <main>
         {isBlog ? (

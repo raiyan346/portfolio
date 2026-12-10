@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiExternalLink, FiGithub, FiImage, FiX } from 'react-icons/fi';
 import { projects } from '../../data/portfolioData';
+import { useTheme } from '../../hooks/useTheme';
 import Folder from '../ui/Folder';
 import SectionHeading from '../ui/SectionHeading';
 import './Projects.css';
@@ -73,6 +74,7 @@ function ProjectCategory({ category }) {
 function ProjectCard({ project, onOpen }) {
   const [hovered, setHovered] = useState(false);
   const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const { theme } = useTheme();
 
   return (
     <motion.article
@@ -93,6 +95,7 @@ function ProjectCard({ project, onOpen }) {
           <Folder
             className="project-folder"
             color={project.color}
+            theme={theme}
             paperColor="#d8d8e2"
             size={0.74}
             tabPosition="left"
@@ -154,10 +157,8 @@ function ProjectPreview({ project, onClose }) {
       data-lenis-prevent
     >
       <div className="project-dialog-header">
-        <div>
-          <ProjectCategory category={project.category} />
-          <h3 id={titleId}>{project.title}</h3>
-        </div>
+        <ProjectCategory category={project.category} />
+        <h3 id={titleId}>{project.title}</h3>
         <div className="project-actions">
           <ProjectLinks project={project} />
           <button

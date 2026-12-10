@@ -1,5 +1,5 @@
 /* ============================================================
-   DESIGN SYSTEM — RAIYAN PORTFOLIO — DARK THEME EDITION
+   DESIGN SYSTEM — RAIYAN PORTFOLIO
    ============================================================ */
 
 /* ---------- GOOGLE FONTS ----------------------------------- */
@@ -17,7 +17,7 @@
 }
 
 /* ============================================================
-   CSS CUSTOM PROPERTIES — DARK ONLY
+   THEME COLORS
    ============================================================ */
 :root {
   --bg: #000000;
@@ -40,9 +40,62 @@
   --border-hover: rgba(255, 255, 255, 0.25);
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.95);
+  --ink-rgb: 255 255 255;
+  --tinted-ink-weight: 0%;
+  --dock-bg: rgb(13 13 16 / 86%);
+  --overlay: rgb(0 0 0 / 74%);
+  --control-border: var(--border);
+  --input-bg: var(--glass);
+  --button-bg: var(--text);
+  --button-text: var(--bg);
+  --button-hover-bg: var(--bg);
+  --button-hover-text: var(--text);
+  --positive: #4ade80;
+  --positive-glow: rgb(74 222 128 / 40%);
+  --ambient-1: rgb(255 255 255 / 4%);
+  --ambient-2: rgb(200 200 200 / 3%);
+  --ambient-3: rgb(150 150 150 / 2%);
   --radius: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg-2: #eff1f8;
+  --bg-3: #e8ebf5;
+  --glass: rgb(255 255 255 / 72%);
+  --glass-strong: #ecebfa;
+  --card: #ffffff;
+  --card-hover: #fafaff;
+  --accent: #5136a5;
+  --accent-2: #28577b;
+  --accent-3: #655591;
+  --accent-glow: rgb(81 54 165 / 10%);
+  --accent-glow-strong: rgb(81 54 165 / 20%);
+  --accent-glow-2: rgb(40 87 123 / 10%);
+  --text: #191b2e;
+  --text-2: #34384e;
+  --muted: #545b72;
+  --border: rgb(40 47 79 / 16%);
+  --border-hover: rgb(40 47 79 / 34%);
+  --shadow: 0 8px 26px rgb(35 43 80 / 8%), 0 2px 5px rgb(35 43 80 / 4%);
+  --shadow-lg: 0 20px 55px rgb(35 43 80 / 16%), 0 4px 12px rgb(35 43 80 / 7%);
+  --ink-rgb: 38 45 73;
+  --tinted-ink-weight: 75%;
+  --dock-bg: rgb(255 255 255 / 91%);
+  --overlay: rgb(32 38 61 / 40%);
+  --control-border: #8992a8;
+  --input-bg: #f6f7fb;
+  --button-bg: var(--accent);
+  --button-text: #ffffff;
+  --button-hover-bg: #3c267e;
+  --button-hover-text: #ffffff;
+  --positive: #14673f;
+  --positive-glow: rgb(20 103 63 / 24%);
+  --ambient-1: rgb(143 119 234 / 20%);
+  --ambient-2: rgb(95 153 204 / 17%);
+  --ambient-3: rgb(156 142 220 / 12%);
 }
 
 /* ============================================================
@@ -74,6 +127,17 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[data-theme-changing] *,
+[data-theme-changing] *::before,
+[data-theme-changing] *::after {
+  transition: none !important;
 }
 
 /* ============================================================
@@ -116,6 +180,11 @@ body::before {
   animation: starTwinkle 8s ease-in-out infinite alternate;
 }
 
+:root[data-theme="light"] body::before {
+  opacity: 0;
+  animation: none;
+}
+
 @keyframes starTwinkle {
   0% {
     opacity: 0.6;
@@ -150,7 +219,7 @@ body::before {
 .bg-blob-1 {
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.04), transparent 70%);
+  background: radial-gradient(circle, var(--ambient-1), transparent 70%);
   top: -300px;
   left: -250px;
   animation: blob1 20s ease-in-out infinite alternate;
@@ -159,7 +228,7 @@ body::before {
 .bg-blob-2 {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(200, 200, 200, 0.03), transparent 70%);
+  background: radial-gradient(circle, var(--ambient-2), transparent 70%);
   bottom: -200px;
   right: -200px;
   animation: blob2 25s ease-in-out infinite alternate;
@@ -168,7 +237,7 @@ body::before {
 .bg-blob-3 {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(150, 150, 150, 0.02), transparent 70%);
+  background: radial-gradient(circle, var(--ambient-3), transparent 70%);
   top: 40%;
   left: 35%;
   animation: blob3 18s ease-in-out infinite alternate;
@@ -246,7 +315,7 @@ body::before {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), rgba(200, 200, 200, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-glow-strong), var(--accent-glow-2), transparent);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -254,7 +323,7 @@ body::before {
 .glass-card:hover {
   background: var(--card-hover);
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-glow), 0 0 40px rgba(255, 255, 255, 0.04);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-glow);
 }
 
 .glass-card:hover::before {
@@ -346,15 +415,16 @@ body::before {
 /* ============================================================
    BUTTON STYLES
    ============================================================ */
-.btn-primary {
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #FFFFFF;
-  color: #000000;
+  background: var(--button-bg);
+  color: var(--button-text);
   padding: 0.875rem 2rem;
   border-radius: var(--radius-pill);
-  border: 1px solid #FFFFFF;
+  border: 1px solid var(--button-bg);
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
@@ -378,12 +448,13 @@ body::before {
   display: none;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-secondary:hover {
   transform: translateY(-3px);
-  background: #000000;
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+  background: var(--button-hover-bg);
+  color: var(--button-hover-text);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow);
 }
 
 .btn-primary:hover::before {
@@ -394,29 +465,15 @@ body::before {
   transform: translateY(0);
 }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: #FFFFFF;
-  color: #000000;
-  padding: 0.875rem 2rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid #FFFFFF;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+:root[data-theme="light"] .btn-secondary {
+  background: var(--card);
+  border-color: var(--border-hover);
+  color: var(--accent);
 }
 
-.btn-secondary:hover {
-  transform: translateY(-3px);
-  background: #000000;
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+:root[data-theme="light"] .btn-secondary:hover {
+  background: var(--glass-strong);
+  border-color: var(--accent);
 }
 
 /* ============================================================
@@ -424,8 +481,8 @@ body::before {
    ============================================================ */
 .form-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
+  background: var(--input-bg);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius);
   color: var(--text);
   padding: 1rem 1.25rem;
@@ -611,12 +668,12 @@ body::before {
   0%, 100% {
     transform: scale(1);
     opacity: 1;
-    box-shadow: 0 0 8px #4ade80, 0 0 16px rgba(74, 222, 128, 0.4);
+    box-shadow: 0 0 8px var(--positive-glow);
   }
   50% {
     transform: scale(1.4);
     opacity: 0.75;
-    box-shadow: 0 0 14px #4ade80, 0 0 28px rgba(74, 222, 128, 0.6);
+    box-shadow: 0 0 14px var(--positive-glow);
   }
 }
 
@@ -703,6 +760,15 @@ body::before {
   padding-bottom: 4.5rem;
 }
 
+#about,
+#contact {
+  scroll-margin-top: 2.5rem;
+}
+
+#blog {
+  padding-top: 8rem;
+}
+
 /* ============================================================
    TILT CARD
    ============================================================ */
@@ -723,7 +789,7 @@ body::before {
   gap: 0.375rem;
   padding: 0.375rem 0.875rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--ink-rgb) / 4%);
   border: 1px solid var(--border);
   font-size: 0.78rem;
   font-weight: 500;

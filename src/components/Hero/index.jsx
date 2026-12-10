@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiGithub, FiLinkedin, FiMail, FiArrowRight, FiArrowDown } from 'react-icons/fi';
 import { personalInfo } from '../../data/portfolioData';
+import { useTheme } from '../../hooks/useTheme';
 import { fadeIn, staggerContainer } from '../../animations/variants';
 import heroImg from '../../assets/hero.jpeg';
 import DotGrid from '../ui/DotGrid';
@@ -142,6 +143,7 @@ function ParticleRing() {
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -174,8 +176,8 @@ export default function Hero() {
         <DotGrid
           dotSize={2.5}
           gap={24}
-          baseColor="#252528"
-          activeColor="#ffffff"
+          baseColor={theme === 'light' ? '#cbd1e4' : '#252528'}
+          activeColor={theme === 'light' ? '#6e62a4' : '#ffffff'}
           proximity={120}
           shockRadius={220}
           shockStrength={5}
@@ -208,8 +210,8 @@ export default function Hero() {
               >
                 <span style={{
                   width: '6px', height: '6px', borderRadius: '50%',
-                  background: '#4ade80', flexShrink: 0,
-                  boxShadow: '0 0 8px #4ade80',
+                  background: 'var(--positive)', flexShrink: 0,
+                  boxShadow: '0 0 8px var(--positive-glow)',
                   animation: 'floatA 1.5s ease-in-out infinite',
                 }} />
                 Available for work
@@ -235,7 +237,7 @@ export default function Hero() {
                 lineHeight: 1.15,
                 letterSpacing: '-0.04em',
                 marginBottom: '0.8rem',
-                textShadow: '0 0 40px rgba(124,58,237,0.15)',
+                textShadow: '0 0 40px var(--accent-glow)',
               }}
             >
               {personalInfo.name}
@@ -408,7 +410,7 @@ export default function Hero() {
                     fontSize: '8.5rem',
                     fontWeight: 900,
                     fontFamily: "'Outfit', sans-serif",
-                    background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01))',
+                    background: 'linear-gradient(180deg, rgb(var(--ink-rgb) / 8%), rgb(var(--ink-rgb) / 1%))',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -479,7 +481,7 @@ export default function Hero() {
                 position: 'absolute',
                 width: '220px', height: '220px',
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, var(--accent-glow), rgba(6,182,212,0.08), transparent 70%)',
+                background: 'radial-gradient(circle, var(--accent-glow), var(--accent-glow-2), transparent 70%)',
                 top: '50%', left: '50%',
                 marginTop: '-110px', marginLeft: '-110px',
                 pointerEvents: 'none',
@@ -493,6 +495,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <motion.div
+        className="hide-mobile"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2 }}

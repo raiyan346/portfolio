@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter, FiInstagram, FiMail, FiArrowUp, FiHeart } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiArrowUp, FiHeart } from 'react-icons/fi';
 import { personalInfo } from '../../data/portfolioData';
 
 const socials = [
@@ -109,9 +108,9 @@ export default function Footer() {
               borderRadius: '50%',
               background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
               border: 'none',
-              color: '#000000ff',
+              color: 'var(--button-text)',
               cursor: 'pointer',
-              boxShadow: '0 4px 20px var(--accent-glow), 0 0 40px rgba(124,58,237,0.1)',
+              boxShadow: '0 4px 20px var(--accent-glow)',
             }}
             aria-label="Back to top"
           >

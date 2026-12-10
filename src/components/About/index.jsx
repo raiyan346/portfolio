@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   SiReact, SiJavascript, SiTypescript, SiNextdotjs, SiTailwindcss,
@@ -35,7 +35,10 @@ function SkillPill({ name, icon, color }) {
       whileHover={{ scale: 1.06, y: -3 }}
       style={{ userSelect: 'none', fontSize: '0.85rem', padding: '0.5rem 1rem' }}
     >
-      {Icon && <Icon size={16} style={{ color, filter: `drop-shadow(0 0 4px ${color}40)` }} />}
+      {Icon && <Icon size={16} style={{
+        color: `color-mix(in srgb, ${color}, var(--text-2) var(--tinted-ink-weight))`,
+        filter: 'drop-shadow(0 0 4px var(--accent-glow))',
+      }} />}
       {name}
     </motion.div>
   );
@@ -110,14 +113,14 @@ export default function About() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: '0.45rem',
                   fontSize: '0.82rem',
-                  color: '#4ade80',
+                  color: 'var(--positive)',
                   marginLeft: '1rem',
                 }}
               >
                 <span style={{
                   width: '6px', height: '6px', borderRadius: '50%',
-                  background: '#4ade80',
-                  boxShadow: '0 0 8px #4ade80',
+                  background: 'var(--positive)',
+                  boxShadow: '0 0 8px var(--positive-glow)',
                   animation: 'floatA 1.5s ease-in-out infinite',
                 }} />
                 Available for work
@@ -170,8 +173,8 @@ export default function About() {
                           display: 'flex',
                           alignItems: 'center',
                           gap: '0.4rem',
-                          background: 'linear-gradient(135deg, rgba(74,222,128,0.18) 0%, rgba(74,222,128,0.09) 100%)',
-                          border: '1px solid rgba(74,222,128,0.5)',
+                          background: 'color-mix(in srgb, var(--positive) 10%, var(--card))',
+                          border: '1px solid color-mix(in srgb, var(--positive) 40%, transparent)',
                           borderRadius: '100px',
                           padding: '0.3rem 0.85rem',
                           backdropFilter: 'blur(12px)',
@@ -181,8 +184,8 @@ export default function About() {
                             width: '7px',
                             height: '7px',
                             borderRadius: '50%',
-                            background: '#4ade80',
-                            boxShadow: '0 0 10px #4ade80, 0 0 20px rgba(74,222,128,0.5)',
+                            background: 'var(--positive)',
+                            boxShadow: '0 0 10px var(--positive-glow)',
                             animation: 'pulse 1.5s ease-in-out infinite',
                             flexShrink: 0,
                             display: 'inline-block',
@@ -190,7 +193,7 @@ export default function About() {
                           <span style={{
                             fontSize: '0.72rem',
                             fontWeight: 700,
-                            color: '#4ade80',
+                            color: 'var(--positive)',
                             letterSpacing: '0.06em',
                             textTransform: 'uppercase',
                             lineHeight: 1,
@@ -207,6 +210,7 @@ export default function About() {
                           minWidth: '58px',
                           minHeight: '58px',
                           backgroundColor: '#ffffff',
+                          border: '1px solid var(--border)',
                           borderRadius: '14px',
                           padding: exp.id === 3 ? '4px' : '8px',
                           display: 'flex',
@@ -214,7 +218,7 @@ export default function About() {
                           justifyContent: 'center',
                           flexShrink: 0,
                           boxShadow: isCurrent
-                            ? '0 4px 20px rgba(74,222,128,0.2), 0 2px 8px rgba(0,0,0,0.15)'
+                            ? '0 4px 20px var(--positive-glow), 0 2px 8px rgba(0,0,0,0.15)'
                             : '0 4px 12px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
                           userSelect: 'none',
                           overflow: 'hidden',
@@ -364,7 +368,7 @@ export default function About() {
                       whileHover={{
                         scale: 1.08,
                         y: -4,
-                        boxShadow: `0 0 24px ${skill.color}25, 0 8px 32px rgba(0,0,0,0.3)`,
+                        boxShadow: 'var(--shadow-lg)',
                       }}
                       className="glass-card"
                       style={{
@@ -379,8 +383,8 @@ export default function About() {
                       }}
                     >
                       {Icon && <Icon size={28} style={{
-                        color: skill.color,
-                        filter: `drop-shadow(0 0 6px ${skill.color}40)`,
+                        color: `color-mix(in srgb, ${skill.color}, var(--text-2) var(--tinted-ink-weight))`,
+                        filter: 'drop-shadow(0 0 6px var(--accent-glow))',
                       }} />}
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-2)', fontWeight: 500 }}>
                         {skill.name}

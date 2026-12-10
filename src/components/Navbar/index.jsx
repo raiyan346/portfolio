@@ -1,6 +1,8 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion';
-import { FiHome, FiUser, FiBriefcase, FiMail, FiFileText, FiBookOpen } from 'react-icons/fi';
+import { FiHome, FiUser, FiBriefcase, FiMail, FiFileText, FiBookOpen, FiMoon, FiSun } from 'react-icons/fi';
+import { useTheme } from '../../hooks/useTheme';
+import './Navbar.css';
 
 const navLinks = [
   { href: '#home', label: 'Home', icon: FiHome },
@@ -26,6 +28,7 @@ function DockItem({ href, label, Icon, mouseX, isExternal, activeSection, scroll
     useTransform(distance, [-120, 0, 120], [42, 64, 42]),
     { damping: 15, mass: 0.1, stiffness: 200 }
   );
+  const itemSize = useTransform(sizeSpring, size => `${size}px`);
 
   const isActive = activeSection === href.replace('#', '') && !isExternal;
 
@@ -46,27 +49,13 @@ function DockItem({ href, label, Icon, mouseX, isExternal, activeSection, scroll
       <AnimatePresence>
         {hovered && (
           <motion.div
+            className="dock-tooltip"
+            aria-hidden="true"
             initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 56, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              padding: '0.4rem 0.8rem',
-              borderRadius: '8px',
-              background: 'rgba(0, 0, 0, 0.85)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              color: '#fff',
-              fontSize: '0.75rem',
-              fontFamily: "'Outfit', sans-serif",
-              fontWeight: 500,
-              whiteSpace: 'nowrap',
-              pointerEvents: 'none',
-              zIndex: 100,
-              boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
-            }}
+            style={{ x: '-50%' }}
           >
             {label}
           </motion.div>
@@ -74,44 +63,32 @@ function DockItem({ href, label, Icon, mouseX, isExternal, activeSection, scroll
       </AnimatePresence>
 
       <motion.a
+        className="dock-control"
         href={href}
+        aria-label={label}
+        aria-current={isActive ? 'location' : undefined}
         onClick={handleClick}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noopener noreferrer' : undefined}
-        style={{
-          width: sizeSpring,
-          height: sizeSpring,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: '50%',
-          background: isActive ? 'var(--accent-glow)' : 'var(--glass)',
-          border: isActive ? '1px solid var(--accent)' : '1px solid var(--border)',
-          color: isActive ? 'var(--accent)' : 'var(--muted)',
-          cursor: 'pointer',
-          boxShadow: isActive ? '0 0 16px var(--accent-glow)' : 'none',
-          transition: 'color 0.2s, background-color 0.2s, border-color 0.2s',
-          fontSize: '1.25rem',
-        }}
-        whileHover={{
-          color: 'var(--text)',
-          borderColor: 'var(--accent)',
-          background: 'rgba(255, 255, 255, 0.08)',
-        }}
+        style={{ '--dock-item-size': itemSize }}
         whileTap={{ scale: 0.95 }}
       >
-        <Icon size="1.05em" />
+        <Icon size="1.05em" aria-hidden="true" />
       </motion.a>
     </div>
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ isBlog }) {
   const [active, setActive] = useState('home');
   const mouseX = useMotionValue(Infinity);
+  const { theme, toggleTheme } = useTheme();
+  const ThemeIcon = theme === 'light' ? FiMoon : FiSun;
+  const themeLabel = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
 
   /* ---- active section detection ---- */
   useEffect(() => {
+    if (isBlog) return;
     const ids = navLinks.filter(l => !l.isExternal).map(l => l.href.replace('#', ''));
     const observers = [];
     ids.forEach(id => {
@@ -125,7 +102,7 @@ export default function Navbar() {
       observers.push(obs);
     });
     return () => observers.forEach(o => o.disconnect());
-  }, []);
+  }, [isBlog]);
 
   const scrollTo = (href) => {
     if (href === '#blog') {
@@ -154,54 +131,38 @@ export default function Navbar() {
       />
 
       {/* Floating Apple-Style Dock Nav */}
-      <div
-        style={{
-          position: 'fixed',
-          top: '1.5rem',
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'center',
-          width: '100%',
-          zIndex: 1000,
-          pointerEvents: 'none',
-        }}
-      >
+      <div className="site-nav">
         <motion.nav
+          className="site-dock glass"
+          aria-label="Main navigation"
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          style={{
-            pointerEvents: 'auto',
-          }}
+          onMouseMove={e => mouseX.set(e.clientX)}
+          onMouseLeave={() => mouseX.set(Infinity)}
         >
-          <motion.div
-            onMouseMove={(e) => mouseX.set(e.clientX)}
-            onMouseLeave={() => mouseX.set(Infinity)}
-            className="glass"
-            style={{
-              borderRadius: '32px',
-              padding: '0.5rem 1rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.85rem',
-              boxShadow: '0 24px 48px rgba(0,0,0,0.6), 0 0 30px rgba(255,255,255,0.02), inset 0 1px 0 rgba(255,255,255,0.1)',
-              height: '76px',
-            }}
+          {navLinks.map(item => (
+            <DockItem
+              key={item.href}
+              href={item.href}
+              label={item.label}
+              Icon={item.icon}
+              mouseX={mouseX}
+              isExternal={item.isExternal}
+              activeSection={isBlog ? 'blog' : active}
+              scrollTo={scrollTo}
+            />
+          ))}
+          <motion.button
+            type="button"
+            className="dock-control dock-theme-toggle"
+            aria-label={themeLabel}
+            title={themeLabel}
+            onClick={toggleTheme}
+            whileTap={{ scale: 0.95 }}
           >
-            {navLinks.map((item, idx) => (
-              <DockItem
-                key={idx}
-                href={item.href}
-                label={item.label}
-                Icon={item.icon}
-                mouseX={mouseX}
-                isExternal={item.isExternal}
-                activeSection={active}
-                scrollTo={scrollTo}
-              />
-            ))}
-          </motion.div>
+            <ThemeIcon size="1.05em" aria-hidden="true" />
+          </motion.button>
         </motion.nav>
       </div>
     </>

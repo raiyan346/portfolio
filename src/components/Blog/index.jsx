@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiClock, FiCalendar } from 'react-icons/fi';
 import { blogPosts } from '../../data/portfolioData';
@@ -18,7 +17,7 @@ function BlogCard({ post, i = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6, boxShadow: `0 24px 64px rgba(0,0,0,0.55), 0 0 32px ${post.color}20` }}
+      whileHover={{ y: -6 }}
       onClick={handleClick}
       className="glass-card"
       style={{
@@ -78,7 +77,7 @@ function BlogCard({ post, i = 0 }) {
               fontSize: '0.72rem',
               fontWeight: 600,
               background: post.color + '15',
-              color: post.color,
+              color: `color-mix(in srgb, ${post.color}, var(--text) var(--tinted-ink-weight))`,
               border: `1px solid ${post.color}25`,
               textShadow: `0 0 8px ${post.color}20`,
             }}
