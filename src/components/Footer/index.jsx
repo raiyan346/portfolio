@@ -57,7 +57,7 @@ export default function Footer() {
               Raiyan
             </div>
             <p style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>
-              Web Engineer & UI/UX Designer
+              Web Engineer & Full Stack Dev
             </p>
           </div>
 
