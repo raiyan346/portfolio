@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FiArrowDown, FiArrowRight, FiGithub, FiLinkedin, FiMail, FiTerminal } from 'react-icons/fi';
+import { FiArrowDown, FiArrowRight, FiGithub, FiImage, FiLinkedin, FiMail, FiTerminal } from 'react-icons/fi';
 import { personalInfo } from '../../data/portfolioData';
 import { useTheme } from '../../hooks/useTheme';
-import heroImg from '../../assets/hero.jpeg';
+import heroImg from '../../assets/hero-portrait.jpeg';
 import DotGrid from '../ui/DotGrid';
 import './Hero.css';
 
@@ -132,7 +132,14 @@ export default function Hero() {
 
             <figure className="hero-terminal-profile">
               <div className="hero-terminal-portrait">
-                <img src={heroImg} alt={personalInfo.name} width="800" height="800" />
+                <span className="hero-terminal-image-file" aria-hidden="true">
+                  <FiImage /> hero-portrait.jpeg
+                </span>
+                <div className="hero-terminal-photo-frame">
+                  <div className="hero-terminal-photo">
+                    <img src={heroImg} alt={personalInfo.name} width="1254" height="1254" />
+                  </div>
+                </div>
               </div>
               <figcaption>
                 <strong>{personalInfo.name}</strong>

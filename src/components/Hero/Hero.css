@@ -241,39 +241,122 @@
   border: 1px solid var(--terminal-line);
   border-radius: 0.9rem;
   background: var(--terminal-panel);
+  box-shadow: var(--shadow);
 }
 
 .hero-terminal-portrait {
   position: relative;
-  display: grid;
   aspect-ratio: 1.24;
-  place-items: center;
-  padding: clamp(1rem, 3vw, 2.25rem);
+  overflow: hidden;
   background:
-    radial-gradient(circle at center, var(--terminal-tint), transparent 68%),
-    linear-gradient(rgb(var(--ink-rgb) / 5%) 1px, transparent 1px) center / 1.2rem 1.2rem,
-    linear-gradient(90deg, rgb(var(--ink-rgb) / 5%) 1px, transparent 1px) center / 1.2rem 1.2rem,
+    radial-gradient(ellipse at 50% 70%, var(--terminal-tint), transparent 74%),
     var(--terminal-surface);
 }
 
 .hero-terminal-portrait::before {
   position: absolute;
-  inset: 9%;
-  border: 1px dashed var(--terminal-line);
-  border-radius: 0.5rem;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--ink-rgb) / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink-rgb) / 8%) 1px, transparent 1px);
+  background-position: center;
+  background-size: 0.9rem 0.9rem;
+  mask-image: radial-gradient(ellipse, black 34%, transparent 76%);
   pointer-events: none;
   content: '';
 }
 
-.hero-terminal-portrait img {
-  position: relative;
-  display: block;
-  width: min(100%, 11.75rem);
-  height: auto;
+.hero-terminal-image-file {
+  position: absolute;
+  inset: 0.7rem auto auto 0.8rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.44rem;
+  border: 1px solid var(--terminal-line);
+  border-radius: 0.35rem;
+  background: var(--terminal-panel);
+  color: var(--muted);
+  font-family: var(--terminal-font);
+  font-size: 0.65rem;
+  line-height: 1.2;
+}
+
+.hero-terminal-image-file svg {
+  color: var(--terminal-accent);
+}
+
+.hero-terminal-photo-frame {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 73%;
+  max-height: 13rem;
   aspect-ratio: 1;
-  border-radius: 50%;
+  padding: 0.42rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, var(--terminal-tint), var(--terminal-surface) 65%);
+  box-shadow: inset 0 0 0 1px var(--terminal-line);
+  transform: translate(-50%, -50%);
+}
+
+.hero-terminal-photo-frame::before,
+.hero-terminal-photo-frame::after {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 23%;
+  border-radius: 999px;
+  background: var(--terminal-accent);
+  opacity: 0.55;
+  transform: translateY(-50%);
+  pointer-events: none;
+  content: '';
+}
+
+.hero-terminal-photo-frame::before {
+  left: 0;
+}
+
+.hero-terminal-photo-frame::after {
+  right: 0;
+}
+
+.hero-terminal-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.55rem;
+  background: var(--terminal-panel);
+  box-shadow: 0 0 0 1px var(--terminal-line);
+}
+
+.hero-terminal-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-terminal-profile:hover .hero-terminal-photo::after {
+    position: absolute;
+    inset: auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--terminal-accent), transparent);
+    box-shadow: 0 0 0.6rem var(--terminal-accent);
+    pointer-events: none;
+    animation: hero-image-scan 900ms ease-out both;
+    content: '';
+  }
+}
+
+@keyframes hero-image-scan {
+  0% { top: 0; opacity: 0; }
+  15%, 78% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0; }
 }
 
 .hero-terminal-profile figcaption {
@@ -389,7 +472,6 @@
 
   .hero-terminal-portrait {
     aspect-ratio: 1;
-    padding: 0;
     background: none;
   }
 
@@ -397,8 +479,26 @@
     display: none;
   }
 
-  .hero-terminal-portrait img {
-    box-shadow: none;
+  .hero-terminal-image-file {
+    display: none;
+  }
+
+  .hero-terminal-photo-frame {
+    inset: 0;
+    height: auto;
+    max-height: none;
+    padding: 0.2rem;
+    border-radius: 0.5rem;
+    transform: none;
+  }
+
+  .hero-terminal-photo-frame::before,
+  .hero-terminal-photo-frame::after {
+    width: 1px;
+  }
+
+  .hero-terminal-photo {
+    border-radius: 0.35rem;
   }
 
   .hero-terminal-profile figcaption {
