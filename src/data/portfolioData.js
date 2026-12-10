@@ -1,3 +1,8 @@
+import collegeWebsiteThumbnail from '../assets/BSACIST_thumbnail.png';
+import bookListThumbnail from '../assets/BookList_thumbnail.png';
+import githubFinderThumbnail from '../assets/GIthubFInder_thumbnail.png';
+import figmaPrototypeThumbnail from '../assets/v2samayal_thumbnail.png';
+
 // ============================================================
 // PORTFOLIO DATA — All content in one place
 // ============================================================
@@ -57,12 +62,14 @@ export const experiences = [
 
 // ============================================================
 // PROJECTS
+// Set thumbnail to an imported image from src/assets or a URL.
 // ============================================================
 export const projects = [
 
   {
     id: 1,
     title: 'Figma App Prototype',
+    thumbnail: figmaPrototypeThumbnail,
     description: 'An interactive food delivery app designed in Figma to streamline native food orders with smooth UX.',
     tech: ['Figma', 'lottielab', 'iconify'],
     live: 'https://www.figma.com/proto/nASJ3Z9Kmdg7GGltBfpN4t/cloud-kitchen?page-id=0%3A1&node-id=2-2&viewport=-1166%2C-190%2C0.84&t=rSdst2PLrRa8Ml2Y-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1',
@@ -73,6 +80,7 @@ export const projects = [
   {
     id: 2,
     title: 'College Website-React',
+    thumbnail: collegeWebsiteThumbnail,
     description: 'Developed a responsive college website with React, featuring contact forms, image galleries, and smooth animations for an engaging user experience.',
     tech: ['HTML', 'CSS', 'JavaScript', 'React', 'Bootstrap', 'ReactBits'],
     github: 'https://github.com/raiyan346/college-website',
@@ -84,6 +92,7 @@ export const projects = [
   {
     id: 3,
     title: 'Github Finder',
+    thumbnail: githubFinderThumbnail,
     description: 'Built frontend projects using JavaScript to strengthen problem-solving skills and understand core web development concepts. Focused on creating responsive interfaces and improving user experience.',
     tech: ['React', 'Materialed CSS', 'Bootstrap', 'Iconify'],
     github: 'https://github.com/raiyan346/Github_Finder',
@@ -95,6 +104,7 @@ export const projects = [
   {
     id: 4,
     title: 'Book List',
+    thumbnail: bookListThumbnail,
     description: 'Created a Book List project using JavaScript to practice frontend development and dynamic user interactions.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/raiyan346/Book-List',
@@ -102,17 +112,6 @@ export const projects = [
     category: 'Frontend',
     featured: false,
     color: '#06B6D4',
-  },
-  {
-    id: 5,
-    title: 'Portfolio OS Theme',
-    description: 'An interactive OS-themed portfolio with draggable windows, a working terminal, file system navigation, and app launcher.',
-    tech: ['React', 'Framer Motion', 'XTerm.js', 'Zustand'],
-    github: 'https://github.com/raiyan346/portfolio',
-    live: 'https://www.raiyan.tech/',
-    category: 'frontend',
-    featured: false,
-    color: '#7C3AED',
   },
 ];
 

@@ -1,191 +1,222 @@
-import React, { useState } from 'react';
+﻿import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink } from 'react-icons/fi';
+import { FiArrowRight, FiExternalLink, FiGithub, FiImage, FiX } from 'react-icons/fi';
 import { projects } from '../../data/portfolioData';
+import Folder from '../ui/Folder';
 import SectionHeading from '../ui/SectionHeading';
-import TiltCard from '../ui/TiltCard';
-import ScrollReveal from '../ui/ScrollReveal';
+import './Projects.css';
 
-function ProjectCard({ project, i }) {
-  const [hovered, setHovered] = useState(false);
+function ProjectLinks({ project }) {
+  return (
+    <>
+      {project.github && (
+        <a
+          className="project-link"
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`GitHub repository for ${project.title}`}
+        >
+          <FiGithub aria-hidden="true" />
+          <span>GitHub</span>
+        </a>
+      )}
+      {project.live && (
+        <a
+          className="project-link project-link--live"
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open live project for ${project.title}`}
+        >
+          <span>{project.category?.toLowerCase() === 'ui' ? 'Prototype' : 'Live project'}</span>
+          <FiExternalLink aria-hidden="true" />
+        </a>
+      )}
+    </>
+  );
+}
+
+function ProjectThumbnail({ project, compact = false }) {
+  const [failedThumbnail, setFailedThumbnail] = useState(null);
+
+  if (project.thumbnail && project.thumbnail !== failedThumbnail) {
+    return (
+      <img
+        className="project-thumbnail"
+        src={project.thumbnail}
+        alt={compact ? '' : project.thumbnailAlt || `${project.title} screenshot`}
+        loading={compact ? 'lazy' : undefined}
+        onError={() => setFailedThumbnail(project.thumbnail)}
+      />
+    );
+  }
 
   return (
-    <TiltCard intensity={8} style={{ height: '100%' }}>
-      <motion.div
-        className="glass-card"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        style={{
-          position: 'relative',
-          overflow: 'hidden',
-          borderColor: hovered ? project.color + '50' : 'var(--border)',
-          boxShadow: hovered
-            ? `0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px ${project.color}30, 0 0 40px ${project.color}15`
-            : 'var(--shadow)',
-          transition: 'all 0.35s ease',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        {/* Color accent top bar */}
-        <div
-          style={{
-            height: '3px',
-            background: `linear-gradient(90deg, ${project.color}, ${project.color}60, transparent)`,
-            marginBottom: '1.5rem',
-            borderRadius: '2px',
-            transform: hovered ? 'scaleX(1)' : 'scaleX(0.4)',
-            transformOrigin: 'left',
-            transition: 'transform 0.4s ease',
-            boxShadow: hovered ? `0 0 12px ${project.color}40` : 'none',
-          }}
-        />
+    <div className="project-thumbnail project-thumbnail--placeholder">
+      <span className="project-thumbnail-icon"><FiImage aria-hidden="true" /></span>
+      {!compact && <span>Screenshot coming soon</span>}
+    </div>
+  );
+}
 
-        <div style={{ padding: '0 1.5rem 1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-          {/* Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-            <div
-              style={{
-                fontSize: '2rem',
-                lineHeight: 1,
-                filter: hovered ? `drop-shadow(0 0 8px ${project.color}40)` : 'none',
-                transition: 'filter 0.3s ease',
-              }}
-            >
-              {project.category?.toLowerCase() === 'ai' ? '🤖' :
-                project.category?.toLowerCase() === 'ui' ? '🎨' :
-                  project.category?.toLowerCase() === 'fullstack' ? '⚡' : '💻'}
-            </div>
+function ProjectCategory({ category }) {
+  if (!category) return null;
 
-            {/* Links */}
-            <div style={{ display: 'flex', gap: '0.5rem', opacity: hovered ? 1 : 0.5, transition: 'opacity 0.2s' }}>
-              {project.github && (
-                <motion.a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
-                  style={{
-                    width: '32px', height: '32px',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    borderRadius: '8px',
-                    background: 'var(--glass)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--muted)',
-                    transition: 'color 0.2s, border-color 0.2s, box-shadow 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = 'var(--accent)';
-                    e.currentTarget.style.borderColor = 'var(--accent)';
-                    e.currentTarget.style.boxShadow = '0 0 12px var(--accent-glow)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = 'var(--muted)';
-                    e.currentTarget.style.borderColor = 'var(--border)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
-                >
-                  <FiGithub size={15} />
-                </motion.a>
-              )}
-              {project.live && (
-                <motion.a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
-                  style={{
-                    width: '32px', height: '32px',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    borderRadius: '8px',
-                    background: 'var(--glass)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--muted)',
-                    transition: 'color 0.2s, border-color 0.2s, box-shadow 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = 'var(--accent-2)';
-                    e.currentTarget.style.borderColor = 'var(--accent-2)';
-                    e.currentTarget.style.boxShadow = '0 0 12px var(--accent-glow-2)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = 'var(--muted)';
-                    e.currentTarget.style.borderColor = 'var(--border)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
-                >
-                  <FiExternalLink size={15} />
-                </motion.a>
-              )}
-            </div>
-          </div>
+  return (
+    <span className="project-category">
+      {category.toLowerCase() === 'ui' ? 'UI Design' : category}
+    </span>
+  );
+}
 
-          <h3
-            style={{
-              fontSize: '1.05rem',
-              fontWeight: 700,
-              color: 'var(--text)',
-              marginBottom: '0.5rem',
-              fontFamily: "'Outfit', sans-serif",
-            }}
-          >
-            {project.title}
-          </h3>
+function ProjectCard({ project, onOpen }) {
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
 
-          <p style={{ color: 'var(--muted)', fontSize: '0.85rem', lineHeight: 1.65, marginBottom: '1.5rem' }}>
-            {project.description}
-          </p>
-
-          {/* Tech tags */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: 'auto' }}>
-            {project.tech?.map(t => (
-              <span
-                key={t}
-                style={{
-                  padding: '0.2rem 0.6rem',
-                  borderRadius: 'var(--radius-pill)',
-                  fontSize: '0.72rem',
-                  fontWeight: 500,
-                  background: project.color + '15',
-                  color: project.color,
-                  border: `1px solid ${project.color}25`,
-                  textShadow: `0 0 8px ${project.color}20`,
-                }}
-              >
-                {t}
-              </span>
-            ))}
+  return (
+    <motion.article
+      className="project-card"
+      style={{ '--project-accent': project.color }}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+    >
+      <div className="project-card-surface">
+        <div className="project-card-header">
+          <ProjectCategory category={project.category} />
+          <div className="project-actions">
+            <ProjectLinks project={project} />
           </div>
         </div>
-      </motion.div>
-    </TiltCard>
+
+        <div className="project-folder-scene" aria-hidden="true" inert>
+          <Folder
+            className="project-folder"
+            color={project.color}
+            paperColor="#d8d8e2"
+            size={0.74}
+            tabPosition="left"
+            layout="stack"
+            open={hovered || keyboardFocused}
+            intro={false}
+            tilt={0}
+            bounce={0.62}
+            draggable={false}
+            zoomOnClick={false}
+            closeOnOutsideClick={false}
+          >
+            <ProjectThumbnail key="preview" project={project} compact />
+            <span key="back-sheet" className="project-folder-sheet" />
+          </Folder>
+        </div>
+
+        <div className="project-card-footer">
+          <h3>
+            <button
+              type="button"
+              className="project-card-trigger"
+              aria-haspopup="dialog"
+              onFocus={event => setKeyboardFocused(event.currentTarget.matches(':focus-visible'))}
+              onBlur={() => setKeyboardFocused(false)}
+              onClick={event => {
+                event.currentTarget.focus({ preventScroll: true });
+                onOpen(project);
+              }}
+            >
+              {project.title}
+            </button>
+          </h3>
+          <span className="project-card-arrow" aria-hidden="true"><FiArrowRight /></span>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+function ProjectPreview({ project, onClose }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const titleId = useId();
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog.open) dialog.showModal();
+    closeRef.current.focus({ preventScroll: true });
+  }, []);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="project-dialog"
+      aria-labelledby={titleId}
+      style={{ '--project-accent': project.color }}
+      onClose={onClose}
+      data-lenis-prevent
+    >
+      <div className="project-dialog-header">
+        <div>
+          <ProjectCategory category={project.category} />
+          <h3 id={titleId}>{project.title}</h3>
+        </div>
+        <div className="project-actions">
+          <ProjectLinks project={project} />
+          <button
+            ref={closeRef}
+            type="button"
+            className="project-link project-dialog-close"
+            aria-label="Close project preview"
+            onClick={() => dialogRef.current.close()}
+          >
+            <FiX aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="project-dialog-body">
+        <div className="project-dialog-thumbnail">
+          <ProjectThumbnail project={project} />
+        </div>
+        <div className="project-dialog-info">
+          <p>{project.description}</p>
+          {Boolean(project.tech?.length) && (
+            <div className="project-stack">
+              <h4>Tech stack</h4>
+              <ul>
+                {project.tech.map(tech => <li key={tech}>{tech}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </dialog>
   );
 }
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
   return (
     <section id="projects" className="section-pad">
       <div className="section-container">
-        <SectionHeading
-          tag="Projects"
-          title="Things I've Built"
-          description="A selection of academic and side projects that showcase my skills across design and development."
-          centered
-        />
+        <div className="projects-heading">
+          <SectionHeading
+            tag="Projects"
+            title="Things I've Built"
+            description="A selection of academic and side projects across design and development."
+            centered
+          />
+        </div>
 
-        {/* Bento grid */}
-        <div className="bento-grid">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} i={i} />
+        <div className="projects-grid">
+          {projects.map(project => (
+            <ProjectCard key={project.id} project={project} onOpen={setSelectedProject} />
           ))}
         </div>
+
+        {selectedProject && (
+          <ProjectPreview project={selectedProject} onClose={() => setSelectedProject(null)} />
+        )}
       </div>
     </section>
   );
 }
-
