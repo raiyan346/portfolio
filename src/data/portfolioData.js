@@ -1,6 +1,7 @@
 import collegeWebsiteThumbnail from '../assets/BSACIST_thumbnail.png';
 import bookListThumbnail from '../assets/BookList_thumbnail.png';
 import githubFinderThumbnail from '../assets/GIthubFInder_thumbnail.png';
+import retailThumbnail from '../assets/Retail_thumbnail.png';
 import figmaPrototypeThumbnail from '../assets/v2samayal_thumbnail.png';
 
 // ============================================================
@@ -68,6 +69,18 @@ export const projects = [
 
   {
     id: 1,
+    title: 'Retail Billing & Inventory Management',
+    thumbnail: retailThumbnail,
+    thumbnailAlt: 'Retail billing dashboard and mobile barcode scanner',
+    description: 'A footwear retail app for barcode billing, stock tracking, and sales reporting, with separate access for owners and staff.',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'PWA'],
+    github: 'https://github.com/raiyan346/Al-Raiyan_Vkc-showroom',
+    live: 'https://vkc-showroom-demo.onrender.com',
+    category: 'Retail',
+    color: '#3B82F6',
+  },
+  {
+    id: 5,
     title: 'Figma App Prototype',
     thumbnail: figmaPrototypeThumbnail,
     description: 'An interactive food delivery app designed in Figma to streamline native food orders with smooth UX.',
