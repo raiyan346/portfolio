@@ -143,7 +143,7 @@ export default function Hero() {
               </div>
               <figcaption>
                 <strong>{personalInfo.name}</strong>
-                <span>Frontend Dev</span>
+                <span>Full Stack Dev</span>
               </figcaption>
             </figure>
           </div>
