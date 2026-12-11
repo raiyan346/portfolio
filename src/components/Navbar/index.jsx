@@ -10,7 +10,7 @@ const navLinks = [
   { href: '#projects', label: 'Projects', icon: FiBriefcase },
   { href: '#contact', label: 'Contact', icon: FiMail },
   { href: '#blog', label: 'Blog', icon: FiBookOpen },
-  { href: '/raiyan-remue.pdf', label: 'Resume', icon: FiFileText, isExternal: true },
+  { href: '/Raiyan_Resume_New.pdf', label: 'Resume', icon: FiFileText, isExternal: true },
 ];
 
 function DockItem({ href, label, Icon, mouseX, isExternal, activeSection, scrollTo }) {
